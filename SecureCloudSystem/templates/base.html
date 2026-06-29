@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Secure Cloud System</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>☁ Secure Cloud System</h1>
+
+<nav>
+
+<a href="/login">Login</a>
+
+<a href="/register">Register</a>
+
+{% if session.get("user") %}
+
+<a href="/dashboard">Dashboard</a>
+
+<a href="/logout">Logout</a>
+
+{% endif %}
+
+</nav>
+
+</header>
+
+<div class="container">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+{% if messages %}
+
+{% for category,message in messages %}
+
+<div class="alert {{category}}">
+{{message}}
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+{% endwith %}
+
+{% block content %}
+
+{% endblock %}
+
+</div>
+
+<footer>
+
+<p>
+
+Cloud Computing Security Project ©2026
+
+</p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
